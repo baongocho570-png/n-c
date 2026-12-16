@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUSTOM TAM MỸ VN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080a10;color:white;font-family:Arial,sans-serif}
+header{padding:20px 7%;background:#10131d;border-bottom:2px solid #e52d42;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;color:white}
+.logo span{color:#ff344b}
+button{padding:13px 20px;border:0;border-radius:7px;background:#ed263d;color:white;font-weight:bold;cursor:pointer}
+.hero{min-height:390px;padding:70px 8%;display:flex;align-items:center;background:linear-gradient(90deg,#080a10 10%,#080a10aa),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600') center/cover}
+.hero h1{font-size:clamp(40px,7vw,75px);margin:15px 0;text-transform:uppercase}
+.hero h1 span{color:#ff344b}
+.hero p{color:#c2c6d1;line-height:1.7}
+.container{max-width:1100px;margin:35px auto;padding:0 18px}
+h2{color:#ff4358;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:#151b29;border:1px solid #30394d;padding:25px;border-radius:12px;text-align:center}
+.card h3{color:#ffc857}
+.money{font-size:32px;font-weight:bold}
+.form{background:#151b29;padding:25px;border-radius:12px;border:1px solid #30394d}
+input,textarea{width:100%;padding:13px;margin:7px 0 15px;background:#090e18;border:1px solid #364158;border-radius:7px;color:white}
+label{font-size:13px;color:#c4ccdc;font-weight:bold}
+.member{border:1px solid #364158;padding:12px;margin:12px 0;border-radius:8px}
+table{width:100%;border-collapse:collapse;background:#151b29}
+td,th{padding:13px;border-bottom:1px solid #30394d;text-align:left}
+th{color:#ffc857}
+.status{color:#ffc857;font-weight:bold}
+#admin{display:none}
+footer{text-align:center;padding:30px;color:#888}
+@media(max-width:650px){.cards{grid-template-columns:1fr}.hero{padding:40px 20px}header{padding:15px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">CUSTOM <span>TAM MỸ VN</span></div>
+ <button onclick="adminLogin()">ADMIN</button>
+</header>
+
+<section class="hero">
+ <div>
+  <p>OFFICIAL FREE FIRE TOURNAMENT</p>
+  <h1>CUSTOM<br><span>TAM MỸ VN</span></h1>
+  <p>Giải đấu Free Fire - Thể hiện bản lĩnh, khẳng định vị thế.</p>
+  <a href="#register"><button>ĐĂNG KÝ NGAY</button></a>
+ </div>
+</section>
+
+<div class="container">
+ <h2>🏆 CƠ CẤU GIẢI THƯỞNG</h2>
+ <div class="cards">
+  <div class="card"><h3>TOP 1</h3><div class="money">100.000đ</div></div>
+  <div class="card"><h3>TOP 2</h3><div class="money">50.000đ</div></div>
+  <div class="card"><h3>TOP 3</h3><div class="money">20.000đ</div></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>LỆ PHÍ THAM GIA</h3>
+  <div class="money">20.000đ / TEAM</div>
+ </div>
+</div>
+
+<div class="container" id="register">
+ <h2>ĐĂNG KÝ ĐỘI TUYỂN</h2>
+ <form class="form" id="form">
+  <label>TÊN TEAM</label>
+  <input id="team" required placeholder="Tên đội tuyển">
+  <label>TÊN ĐỘI TRƯỞNG</label>
+  <input id="captain" required placeholder="Tên đội trưởng">
+  <label>SỐ ĐIỆN THOẠI LIÊN HỆ</label>
+  <input id="phone" required placeholder="Số điện thoại">
+
+  <h3>THÀNH VIÊN</h3>
+  <div id="members"></div>
+  <label>GHI CHÚ</label>
+  <textarea id="note" placeholder="Thông tin thêm"></textarea>
+  <button type="submit">GỬI ĐĂNG KÝ</button>
+ </form>
+ <p id="message"></p>
+</div>
+
+<div class="container">
+ <h2>DANH SÁCH ĐỘI ĐĂNG KÝ</h2>
+ <input id="search" placeholder="Tìm kiếm Team..." oninput="render()">
+ <table>
+  <thead><tr><th>TEAM</th><th>ĐỘI TRƯỞNG</th><th>TRẠNG THÁI</th></tr></thead>
+  <tbody id="list"></tbody>
+ </table>
+</div>
+
+<div class="container" id="admin">
+ <h2>ADMIN CONTROL PANEL</h2>
+ <div class="form">
+  <h3>QUẢN LÝ ĐỘI</h3>
+  <div id="adminList"></div>
+  <h3>CẬP NHẬT ĐỊA CHỈ</h3>
+  <textarea id="addressInput" placeholder="Nhập địa chỉ thi đấu"></textarea>
+  <button onclick="saveAddress()">LƯU ĐỊA CHỈ</button>
+  <h3>THÊM MÃ QR</h3>
+  <input type="file" id="qrInput" accept="image/*">
+  <img id="qr" style="max-width:200px;display:block">
+ </div>
+</div>
+
+<div class="container">
+ <h2>THÔNG TIN GIẢI ĐẤU</h2>
+ <div class="card">
+  <p id="address">Ban tổ chức chưa cập nhật địa chỉ.</p>
+  <div id="publicQR"></div>
+ </div>
+</div>
+
+<footer>CUSTOM TAM MỸ VN © FREE FIRE ESPORTS</footer>
+
+<script>
+const ADMIN_CODE="thocute123";
+
+let teams=JSON.parse(localStorage.getItem("teams")||"[]");
+
+const members=document.getElementById("members");
+for(let i=1;i<=4;i++){
+ members.innerHTML+=`
+ <div class="member">
+ <h4>THÀNH VIÊN ${i}</h4>
+ <label>TÊN THÀNH VIÊN</label>
+ <input class="mname" required placeholder="Tên ingame">
+ <label>ID FREE FIRE</label>
+ <input class="mid" required placeholder="ID FF">
+ </div>`;
+}
+
+document.getElementById("form").onsubmit=function(e){
+ e.preventDefault();
+ let data={
+ id:Date.now(),
+ team:team.value.trim(),
+ captain:captain.value.trim(),
+ phone:phone.value.trim(),
+ members:[...document.querySelectorAll(".member")].map(m=>({
+ name:m.querySelector(".mname").value,
+ ffid:m.querySelector(".mid").value
+ })),
+ note:note.value,
+ status:"Chờ duyệt"
+ };
+ if(teams.some(t=>t.team.toLowerCase()===data.team.toLowerCase())){
+  message.innerText="Tên Team đã tồn tại!";
+  return;
+ }
+ teams.push(data);
+ save();
+ this.reset();
+ message.innerText="Đăng ký thành công! Đang chờ Admin duyệt.";
+};
+
+function save(){
+ localStorage.setItem("teams",JSON.stringify(teams));
+ render();
+ adminRender();
+}
+
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ list.innerHTML=teams.filter(t=>t.team.toLowerCase().includes(q)).map(t=>`
+ <tr><td>${safe(t.team)}</td>
+ <td>${safe(t.captain)}</td>
+ <td class="status">${safe(t.status)}</td></tr>
+ `).join("");
+}
+
+function adminLogin(){
+ let code=prompt("Nhập mã quản trị:");
+ if(code===ADMIN_CODE){
+  document.getElementById("admin").style.display="block";
+  adminRender();
+ }else if(code!==null)alert("Sai mã quản trị!");
+}
+
+function adminRender(){
+ adminList.innerHTML=teams.map(t=>`
+ <div class="card" style="margin:12px 0;text-align:left">
+ <b>${safe(t.team)}</b> - ${safe(t.captain)}<br>
+ SĐT: ${safe(t.phone)}<br>
+ ${t.members.map(m=>safe(m.name)+" | ID: "+safe(m.ffid)).join("<br>")}
+ <p>${safe(t.status)}</p>
+ <button onclick="changeStatus(${t.id},'Đã duyệt')">DUYỆT</button>
+ <button onclick="changeStatus(${t.id},'Từ chối')">TỪ CHỐI</button>
+ <button onclick="editTeam(${t.id})">SỬA</button>
+ <button onclick="deleteTeam(${t.id})">XÓA</button>
+ </div>`).join("");
+}
+
+function changeStatus(id,status){
+ teams=teams.map(t=>t.id===id?{...t,status}:t);
+ save();
+}
+function deleteTeam(id){
+ if(confirm("Xóa đội này?")){
+  teams=teams.filter(t=>t.id!==id);
+  save();
+ }
+}
+function editTeam(id){
+ let t=teams.find(t=>t.id===id);
+ let name=prompt("Sửa tên Team:",t.team);
+ if(name===null)return;
+ let captain=prompt("Sửa đội trưởng:",t.captain);
+ if(captain===null)return;
+ let phone=prompt("Sửa số điện thoại:",t.phone);
+ if(phone===null)return;
+ t.team=name;t.captain=captain;t.phone=phone;
+ save();
+}
+function saveAddress(){
+ localStorage.setItem("address",addressInput.value);
+ showAddress();
+}
+function showAddress(){
+ address.innerText=localStorage.getItem("address")||"Ban tổ chức chưa cập nhật địa chỉ.";
+}
+qrInput.onchange=function(){
+ let f=this.files[0];
+ if(!f)return;
+ if(f.size>1000000){alert("Ảnh QR tối đa 1MB");return;}
+ let r=new FileReader();
+ r.onload=()=>{
+  localStorage.setItem("qr",r.result);
+  showQR();
+ };
+ r.readAsDataURL(f);
+};
+function showQR(){
+ let q=localStorage.getItem("qr");
+ qr.src=q||"";
+ publicQR.innerHTML=q?'<img src="'+q+'" style="width:180px;max-width:100%">':"Chưa có mã QR";
+}
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;'
+ ,"&#39;":"'"}[c]));
+}
+function showAdminData(){
+ addressInput.value=localStorage.getItem("address")||"";
+}
+function editAdmin(){
+ showAdminData();
+}
+const oldAdminLogin=adminLogin;
+adminLogin=function(){
+ let code=prompt("Nhập mã quản trị:");
+ if(code===ADMIN_CODE){
+  document.getElementById("admin").style.display="block";
+  showAdminData();
+  adminRender();
+ }else if(code!==null)alert("Sai mã quản trị!");
+};
+render();showAddress();showQR();
+</script>
+</body>
+</html>
